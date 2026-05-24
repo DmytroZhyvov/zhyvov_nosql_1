@@ -1,0 +1,5 @@
+pymongo==4.17.0
+pandas==3.0.3
+kaggle==2.1.2
+python-dotenv==1.2.2
+tqdm==4.67.3
