@@ -1,6 +1,6 @@
 use("spotify")
 
-print("Завдання 1. Треки для вечірки:")
+print("Завдання 1. Треки для вечірки")
 db.tracks.find({
   "audio_features.danceability": { $gt: 0.7 },
   "audio_features.energy": { $gt: 0.7 },
@@ -10,7 +10,7 @@ db.tracks.find({
   }
 }).forEach(doc => printjson(doc))
 
-print("Завдання 2. Виконавці, у яких усі треки популярні:")
+print("Завдання 2. Виконавці, у яких усі треки популярні")
 db.tracks.aggregate([
   {
     $unwind: "$artists"
@@ -49,7 +49,7 @@ db.tracks.aggregate([
 ]).forEach(doc => printjson(doc))
 
 
-print("Завдання 3. Нетипові треки:")
+print("Завдання 3. Нетипові треки")
 db.tracks.aggregate([
   {
     $group: {
@@ -102,7 +102,7 @@ db.tracks.aggregate([
 ]).forEach(doc => printjson(doc))
 
 
-print("Завдання 4. Треки для фонової роботи:")
+print("Завдання 4. Треки для фонової роботи")
 db.tracks.find({
   "audio_features.loudness": { $lt: -10 },
   "audio_features.speechiness": { $lt: 0.1 },
