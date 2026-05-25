@@ -1,4 +1,3 @@
-// scripts/02_transform.js
 // Запуск: mongosh "ВАШ_URI" --file scripts/02_transform.js
 
 // Використовуємо базу spotify
@@ -101,7 +100,7 @@ db.tracks_raw.aggregate([
             }
         }
     },
-    // 8. Прибираємо зайві поля
+    // Прибираємо зайві поля
     {
         $project: {
             danceability: 0,
