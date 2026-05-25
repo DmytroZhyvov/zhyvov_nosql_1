@@ -39,15 +39,14 @@ db.tracks_raw.aggregate([
             time_signature: 1
         }
     },
-
     // Перетворюємо артистів
     {
         $addFields: {
             artists: {
                 $map: {
                     input: { $split:["$artists_raw", ";"] },
-                    as: "artists",
-                    in: { $trim: {input: "$$artist"} }
+                    as: "artist",
+                    in: { $trim: {input: "$$artist" } }
                 }
             }
         }
@@ -73,5 +72,62 @@ db.tracks_raw.aggregate([
       }
     }
   },
-
+    {
+      // Додаємо поле duration_sec
+        $addFields: {
+            duration_sec: {
+                $round: [
+                    { $divide: ["$duration_ms", 1000] },
+                    1
+                ]
+            }
+        }
+    },
+    {
+        // Додаємо popularity_tier
+        $addFields: {
+            popularity_tier: {
+                $cond: {
+                    if: { $gte: ["$popularity", 70] },
+                    then: "high",
+                    else: {
+                        $cond: {
+                            if: { $gte: ["$popularity", 40] },
+                            then: "medium",
+                            else: "low"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    // 8. Прибираємо зайві поля
+    {
+        $project: {
+            danceability: 0,
+            energy: 0,
+            loudness: 0,
+            speechiness: 0,
+            acousticness: 0,
+            instrumentalness: 0,
+            liveness: 0,
+            valence: 0,
+            tempo: 0,
+            key: 0,
+            mode: 0,
+            time_signature: 0,
+            artists_raw: 0,
+            "Unnamed: 0": 0
+        }
+    },
+    // Зберігаємо результат у tracks
+  {
+    $out: "tracks"
+  }
 ])
+
+print("Кількість документів:")
+print(db.tracks.countDocuments())
+
+print("Приклад документа:")
+printjson(db.tracks.findOne())
